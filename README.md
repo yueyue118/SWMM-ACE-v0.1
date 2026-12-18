@@ -1,4 +1,4 @@
-# SWMM-ACE
+# SWMM-ACE v0.1
 
 SWMM-ACE lets an agent propose drainage network changes, run SWMM and check the exact model it intends to submit. A YAML contract defines the baseline model, permitted edits, protected fields, cost schedule and numerical tolerances. Each successful change creates a version that can be compared, replayed or merged.
 

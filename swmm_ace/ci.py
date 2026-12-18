@@ -11,6 +11,7 @@ from typing import Any
 
 from swmm_api import read_inp_file, read_out_file
 
+from . import __version__
 from .calibration import _check_calibration, _score_flow_frame
 from .compiler import PatchCompiler
 from .contract import TaskContract
@@ -84,7 +85,8 @@ class CIReport:
 
     def summary_text(self) -> str:
         lines = [
-            f"=== SWMM-ACE Level 3 CI Report: {'PASS' if self.passed else 'FAIL'} ({self.elapsed_ms:.1f} ms) ===",
+            f"=== SWMM-ACE v{__version__} Level 3 CI Report: {'PASS' if self.passed else 'FAIL'} "
+            f"({self.elapsed_ms:.1f} ms) ===",
         ]
         for g in self.gates:
             tag = "PASS" if g.passed else "FAIL"

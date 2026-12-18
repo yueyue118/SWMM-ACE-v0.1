@@ -1,6 +1,8 @@
-"""SWMM-ACE: Agent-Centric Environment for Urban Drainage Simulation & Retrofit."""
+"""SWMM-ACE v0.1 — Agent-Centric Environment for Urban Drainage Simulation & Retrofit."""
 
 from __future__ import annotations
+
+__version__ = "0.1"
 
 from .ci import CIReport, GateResult, PhysicalCI, StressWorstCase
 from .compiler import CompileReport, PatchCompiler
@@ -43,5 +45,3 @@ __all__ = [
     "open",
     "parse_patch",
 ]
-
-__version__ = "0.1.0"
