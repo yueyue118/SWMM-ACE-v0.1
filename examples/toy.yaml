@@ -1,0 +1,29 @@
+# Synthetic example only. The prices and limits are illustrative.
+task_id: toy_retrofit
+model:
+  base_inp: toy.inp
+locked_sections:
+  - OPTIONS
+  - RAINGAGES
+  - SUBCATCHMENTS
+  - SUBAREAS
+  - INFILTRATION
+  - TIMESERIES
+  - OUTFALLS
+  - CONTROLS
+  - REPORT
+decision_space:
+  allowed_actions: [upgrade_conduit, add_storage]
+  commercial_diameters_m:
+    DN300: 0.30
+    DN450: 0.45
+    DN600: 0.60
+unit_costs_cny:
+  conduit_per_meter:
+    DN300: 100
+    DN450: 150
+    DN600: 200
+  storage_per_m3: 50
+ci_thresholds:
+  max_continuity_error_pct: 2
+  refinement_peak_tolerance_pct: 5

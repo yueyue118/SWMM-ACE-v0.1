@@ -1,0 +1,69 @@
+[TITLE]
+Synthetic drainage network for the SWMM-ACE tutorial
+
+[OPTIONS]
+FLOW_UNITS         CMS
+INFILTRATION       HORTON
+FLOW_ROUTING       DYNWAVE
+START_DATE         01/01/2020
+START_TIME         00:00:00
+REPORT_START_DATE  01/01/2020
+REPORT_START_TIME  00:00:00
+END_DATE           01/01/2020
+END_TIME           01:00:00
+REPORT_STEP        00:01:00
+WET_STEP           00:00:30
+DRY_STEP           00:01:00
+ROUTING_STEP       00:00:10
+VARIABLE_STEP      0.75
+HEAD_TOLERANCE     0.001
+
+[RAINGAGES]
+;;Name Format  Interval SCF Source
+G1     VOLUME  0:05     1   TIMESERIES Pulse
+
+[SUBCATCHMENTS]
+;;Name Gauge Outlet Area_ha Imperv_pct Width_m Slope_pct Curb_m
+S1     G1    J1     1.5     70         120     1.2       0
+
+[SUBAREAS]
+S1  0.015  0.15  1  4  25  OUTLET  100
+
+[INFILTRATION]
+S1  60  5  4  7  0
+
+[JUNCTIONS]
+;;Name Elevation MaxDepth InitDepth SurDepth Aponded
+J1     2.0       2        0         0        0
+J2     1.5       2        0         0        0
+
+[OUTFALLS]
+O1  1.0  FREE  NO
+
+[STORAGE]
+;;Reserved for add_storage patches.
+
+[CONDUITS]
+;;Name From To  Length Roughness InOffset OutOffset InitFlow MaxFlow
+P1     J1   J2  100    0.013     0        0         0        0
+P2     J2   O1  100    0.013     0        0         0        0
+
+[XSECTIONS]
+P1  CIRCULAR  0.30  0  0  0  1
+P2  CIRCULAR  0.60  0  0  0  1
+
+[CURVES]
+;;Reserved for add_storage patches.
+
+[TIMESERIES]
+;;Synthetic rainfall in mm per five-minute interval.
+Pulse  01/01/2020  00:00:00  0
+Pulse  01/01/2020  00:05:00  2
+Pulse  01/01/2020  00:10:00  6
+Pulse  01/01/2020  00:15:00  3
+Pulse  01/01/2020  00:20:00  0
+
+[REPORT]
+SUBCATCHMENTS ALL
+NODES ALL
+LINKS ALL
